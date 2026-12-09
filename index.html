@@ -3,101 +3,215 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI HUB - AI Tools</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-HUB | AI Tools</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#121a30;text-align:center}
-.logo{font-size:32px;font-weight:bold;color:#8b7cff}
-header p{color:#aab2cc}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px;max-width:1000px;margin:auto}
-button{background:#725cff;color:white;border:0;border-radius:9px;padding:11px 17px;font-size:15px}
-.hero{text-align:center;padding:40px 15px}
-.hero h1{font-size:34px}
-.hero p{color:#abb4cc}
-input{width:90%;max-width:500px;padding:15px;border-radius:10px;border:1px solid #34415e;background:#18223a;color:white;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-width:1000px;margin:20px auto;padding:15px}
-.card{background:#151f36;border:1px solid #293754;border-radius:15px;padding:20px}
-.card .icon{font-size:35px}
-.card h3{margin:12px 0 8px}
-.card p{color:#aab5ce;min-height:40px;line-height:1.5}
-.card a{display:block;text-align:center;text-decoration:none;background:#725cff;color:white;padding:12px;border-radius:9px;margin-top:15px}
-footer{text-align:center;padding:30px;color:#929bb1}
+body{margin:0;background:#080d19;color:white;font-family:Arial}
+header{padding:18px 5%;background:#111a2c;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:27px;font-weight:bold;color:#8b7cff}
+button{background:#725cff;color:white;border:0;padding:12px 17px;border-radius:9px;cursor:pointer}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(140deg,#211b50,#101a30)}
+.hero h1{font-size:38px}
+.hero span{color:#9b8cff}
+.hero p{color:#c0c9dc;line-height:1.7}
+input,textarea{background:#151f33;color:white;border:1px solid #394866;padding:14px;border-radius:9px;width:100%;font-size:15px}
+.search{max-width:500px;margin:25px auto}
+section{max-width:1100px;margin:auto;padding:35px 5%}
+h2{text-align:center}
+.sub{text-align:center;color:#aab5cb;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:#121d31;border:1px solid #293854;padding:22px;border-radius:14px}
+.card:hover{border-color:#927cff}
+.emoji{font-size:32px}
+.card p{color:#aab5cb;line-height:1.6;min-height:40px}
+.card button{width:100%}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.plan{background:#121d31;border:1px solid #394866;border-radius:14px;padding:25px;text-align:center}
+.plan h3{color:#a394ff}
+.price{font-size:32px;color:#9b8cff;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:15px}
+.modalbox{background:#151f33;padding:23px;border-radius:15px;width:100%;max-width:500px}
+.modalbox textarea{height:130px;margin:15px 0}
+#result{background:#0b1425;padding:15px;border-radius:10px;margin-top:15px;white-space:pre-wrap;display:none}
+footer{text-align:center;padding:30px;color:#8996ae}
+@media(max-width:600px){.hero h1{font-size:29px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">✦ AI HUB</div>
-<p id="tagline">Your World of Artificial Intelligence</p>
+<div class="logo">✦ AI-HUB</div>
+<button onclick="toggleLanguage()" id="lang">العربية</button>
 </header>
 
-<div class="top">
-<strong>AI HUB 🌐</strong>
-<button onclick="toggleLang()" id="langBtn">العربية</button>
+<div class="hero">
+<h1 id="heading">Your World of <span>Artificial Intelligence</span></h1>
+<p id="description">Discover powerful AI tools in one platform.</p>
+<div class="search">
+<input id="search" placeholder="Search AI tools..." oninput="filterTools()">
+</div>
+<button onclick="document.getElementById('tools').scrollIntoView()">Explore Tools</button>
 </div>
 
-<section class="hero">
-<h1 id="title">Discover AI Tools</h1>
-<p id="subtitle">Explore powerful tools to create, write and design.</p>
-<input id="search" placeholder="Search AI tools..." oninput="filterTools()">
+<section id="tools">
+<h2 id="toolsHeading">✦ Explore AI Tools</h2>
+<p class="sub" id="toolsSub">Everything you need in one place</p>
+
+<div class="grid" id="grid">
+
+<div class="card" data-name="chat محادثة">
+<div class="emoji">🤖</div><h3>AI Chat</h3>
+<p>Smart AI conversation assistant.</p>
+<button onclick="openTool('AI Chat','محادثة ذكية')">Open Tool</button>
+</div>
+
+<div class="card" data-name="image صور">
+<div class="emoji">🎨</div><h3>AI Image</h3>
+<p>Create amazing image ideas.</p>
+<button onclick="openTool('AI Image','إنشاء أفكار الصور')">Open Tool</button>
+</div>
+
+<div class="card" data-name="writer كتابة">
+<div class="emoji">✍️</div><h3>AI Writer</h3>
+<p>Write articles and creative content.</p>
+<button onclick="openTool('AI Writer','كاتب ذكي')">Open Tool</button>
+</div>
+
+<div class="card" data-name="code برمجة">
+<div class="emoji">💻</div><h3>AI Coder</h3>
+<p>Get help with programming.</p>
+<button onclick="openTool('AI Coder','مساعد البرمجة')">Open Tool</button>
+</div>
+
+<div class="card" data-name="translate ترجمة">
+<div class="emoji">🌍</div><h3>AI Translator</h3>
+<p>Translate between languages.</p>
+<button onclick="openTool('AI Translator','مترجم ذكي')">Open Tool</button>
+</div>
+
+<div class="card" data-name="summary تلخيص">
+<div class="emoji">📚</div><h3>AI Summary</h3>
+<p>Summarize long texts easily.</p>
+<button onclick="openTool('AI Summary','تلخيص النصوص')">Open Tool</button>
+</div>
+
+<div class="card" data-name="video فيديو">
+<div class="emoji">🎬</div><h3>AI Video Ideas</h3>
+<p>Generate video concepts and scripts.</p>
+<button onclick="openTool('AI Video','أفكار الفيديو')">Open Tool</button>
+</div>
+
+<div class="card" data-name="business أعمال">
+<div class="emoji">📈</div><h3>AI Business</h3>
+<p>Discover business opportunities.</p>
+<button onclick="openTool('AI Business','مساعد الأعمال')">Open Tool</button>
+</div>
+
+<div class="card" data-name="logo شعار">
+<div class="emoji">✨</div><h3>AI Logo Ideas</h3>
+<p>Discover creative logo concepts.</p>
+<button onclick="openTool('AI Logo','أفكار الشعارات')">Open Tool</button>
+</div>
+
+<div class="card" data-name="study دراسة">
+<div class="emoji">🎓</div><h3>AI Study</h3>
+<p>Learn and understand new subjects.</p>
+<button onclick="openTool('AI Study','مساعد الدراسة')">Open Tool</button>
+</div>
+
+</div>
 </section>
 
-<main class="grid" id="tools"></main>
+<section id="pricing">
+<h2>⭐ Membership Plans</h2>
+<p class="sub">Choose your AI-HUB plan</p>
+<div class="pricing">
+<div class="plan">
+<h3>FREE</h3>
+<div class="price">$0</div>
+<p>Basic access</p>
+<button onclick="alert('Free plan selected')">Get Started</button>
+</div>
+<div class="plan">
+<h3>PRO ⭐</h3>
+<div class="price">$9.99</div>
+<p>Monthly membership</p>
+<button onclick="alert('Payment integration coming soon')">Subscribe</button>
+</div>
+<div class="plan">
+<h3>PREMIUM 👑</h3>
+<div class="price">$19.99</div>
+<p>Advanced membership</p>
+<button onclick="alert('Payment integration coming soon')">Subscribe</button>
+</div>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<button onclick="closeTool()" style="float:right">✕</button>
+<h2 id="modalTitle">AI Tool</h2>
+<p id="modalDesc">Write your request below:</p>
+<textarea id="prompt" placeholder="Write here..."></textarea>
+<button onclick="generate()" id="generateBtn">Generate</button>
+<div id="result"></div>
+</div>
+</div>
 
 <footer>
-© 2026 AI HUB - All Rights Reserved
+<div class="logo">AI-HUB</div>
+<p>One Platform. Endless Possibilities.</p>
+<p>© 2026 AI-HUB. All Rights Reserved.</p>
 </footer>
 
 <script>
-let arabic=false;
+let english=true;
+let currentTool='';
 
-const data=[
-["🤖","ChatGPT","AI assistant for writing and ideas","مساعد ذكي للكتابة والأفكار","https://chatgpt.com"],
-["🎨","Canva","Create designs and graphics","صمم الصور والتصاميم","https://www.canva.com"],
-["🖼️","Leonardo AI","Create AI images","أنشئ صوراً بالذكاء الاصطناعي","https://leonardo.ai"],
-["🎬","Runway","AI video creation","إنشاء الفيديو بالذكاء الاصطناعي","https://runwayml.com"],
-["🎙️","ElevenLabs","AI voice generation","إنشاء أصوات بالذكاء الاصطناعي","https://elevenlabs.io"],
-["🌍","DeepL","Translate different languages","ترجمة اللغات المختلفة","https://www.deepl.com"],
-["✂️","Remove.bg","Remove image backgrounds","إزالة خلفية الصور","https://www.remove.bg"],
-["✨","Adobe Express","Create professional content","إنشاء محتوى احترافي","https://www.adobe.com/express"],
-["📝","Grammarly","Improve your writing","تحسين الكتابة","https://www.grammarly.com"],
-["📹","CapCut","Edit videos easily","تعديل الفيديوهات بسهولة","https://www.capcut.com"]
-];
-
-function render(){
-let list=document.getElementById("tools");
-list.innerHTML="";
-data.forEach((t,i)=>{
-let name=t[1];
-let desc=arabic?t[3]:t[2];
-if((name+" "+desc).toLowerCase().includes(document.getElementById("search").value.toLowerCase())){
-list.innerHTML+=`
-<div class="card">
-<div class="icon">${t[0]}</div>
-<h3>${name}</h3>
-<p>${desc}</p>
-<a href="${t[4]}" target="_blank" rel="noopener"> ${arabic?"افتح الأداة":"Open Tool"} ↗</a>
-</div>`;
+function openTool(en,ar){
+currentTool=en;
+document.getElementById('modal').style.display='flex';
+document.getElementById('modalTitle').textContent=english?en:ar;
+document.getElementById('modalDesc').textContent=english?'Write your request below:':'اكتب طلبك هنا:';
+document.getElementById('prompt').value='';
+document.getElementById('result').style.display='none';
 }
+
+function closeTool(){
+document.getElementById('modal').style.display='none';
+}
+
+function generate(){
+let p=document.getElementById('prompt').value.trim();
+if(!p){alert(english?'Write something first':'اكتب طلبك أولاً');return;}
+let r=document.getElementById('result');
+r.style.display='block';
+r.textContent=english?
+'Your request has been received: '+p+'\n\nAI service connection is required to generate real results.':
+'تم استلام طلبك: '+p+'\n\nتحتاج الأداة إلى ربط خدمة ذكاء اصطناعي لإنتاج نتائج حقيقية.';
+}
+
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.dataset.name.toLowerCase().includes(q)?'block':'none';
 });
 }
 
-function toggleLang(){
-arabic=!arabic;
-document.documentElement.lang=arabic?"ar":"en";
-document.documentElement.dir=arabic?"rtl":"ltr";
-document.getElementById("langBtn").innerText=arabic?"English":"العربية";
-document.getElementById("title").innerText=arabic?"اكتشف أدوات الذكاء الاصطناعي":"Discover AI Tools";
-document.getElementById("subtitle").innerText=arabic?"اكتشف أدوات قوية للإبداع والكتابة والتصميم":"Explore powerful tools to create, write and design.";
-document.getElementById("tagline").innerText=arabic?"عالمك في الذكاء الاصطناعي":"Your World of Artificial Intelligence";
-document.getElementById("search").placeholder=arabic?"ابحث عن أداة...":"Search AI tools...";
-render();
+function toggleLanguage(){
+english=!english;
+document.documentElement.lang=english?'en':'ar';
+document.documentElement.dir=english?'ltr':'rtl';
+document.getElementById('lang').textContent=english?'العربية':'English';
+document.getElementById('heading').innerHTML=english?'Your World of <span>Artificial Intelligence</span>':'عالمك مع <span>الذكاء الاصطناعي</span>';
+document.getElementById('description').textContent=english?'Discover powerful AI tools in one platform.':'اكتشف أدوات ذكاء اصطناعي قوية في منصة واحدة.';
+document.getElementById('toolsHeading').textContent=english?'✦ Explore AI Tools':'✦ اكتشف أدوات الذكاء الاصطناعي';
+document.getElementById('toolsSub').textContent=english?'Everything you need in one place':'كل ما تحتاجه في مكان واحد';
+document.getElementById('search').placeholder=english?'Search AI tools...':'ابحث عن الأدوات...';
+document.querySelectorAll('.card button').forEach(b=>b.textContent=english?'Open Tool':'افتح الأداة');
+document.getElementById('generateBtn').textContent=english?'Generate':'إنشاء';
 }
-
-function filterTools(){render()}
-render();
 </script>
 </body>
 </html>
